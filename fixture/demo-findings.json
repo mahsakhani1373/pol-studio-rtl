@@ -1,0 +1,58 @@
+{
+ "measured": {
+  "url": "site/fixture/demo-page.html",
+  "bytes": 450,
+  "lang": "en-US",
+  "dir_attr_rtl": false,
+  "dir_css_rtl": 0,
+  "hreflang_link": 1,
+  "hreflang_on_a": 0,
+  "fa_chars": 115,
+  "zwnj": 0,
+  "mt_markers": 0,
+  "title": "نمونهٔ آزمایشی — کلینیکِ دندانپزشکی",
+  "title_len": 35,
+  "meta_desc_len": 0,
+  "viewport": false,
+  "imgs": 2,
+  "imgs_no_alt": 2,
+  "imgs_lazy": 0,
+  "dup_src": 0,
+  "links": 1,
+  "tel": 0,
+  "mailto": 0,
+  "insecure_src": 0
+ },
+ "findings": [
+  {
+   "sev": "high",
+   "title": "Persian text with zero half-spaces",
+   "detail": "115 Persian characters and 0 zero-width non-joiners (U+200C) on the page. Persian compounds such as «می‌شود» are written with a space instead, which is machine-typed Persian, not typeset Persian."
+  },
+  {
+   "sev": "high",
+   "title": "Page language does not match its content",
+   "detail": "The page carries 115 Persian characters but <html lang> is \"en-US\". Screen readers will pronounce Persian with English phonetics and search engines get the wrong language signal."
+  },
+  {
+   "sev": "mid",
+   "title": "Right-to-left direction not declared",
+   "detail": "Persian text is present but neither dir=\"rtl\" in the HTML nor direction:rtl in this page's own CSS was found. ⚠️ External stylesheets were not read, so this is not proof of a left-to-right layout."
+  },
+  {
+   "sev": "mid",
+   "title": "Images without alternative text",
+   "detail": "2 of 2 <img> tags have no non-empty alt attribute."
+  },
+  {
+   "sev": "mid",
+   "title": "No viewport meta tag",
+   "detail": "Mobile rendering will fall back to a desktop-width viewport."
+  },
+  {
+   "sev": "low",
+   "title": "No meta description found",
+   "detail": "No <meta name=\"description\"> in the source."
+  }
+ ]
+}
