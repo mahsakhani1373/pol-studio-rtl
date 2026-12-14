@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why AI chat breaks in Persian, measured</title>
+<meta name="description" content="A measured field guide to the RTL/bidi defect class in AI chat UIs: why vendors miss it, the four test classes that catch it, and why pixels beat CSS.">
+<link rel="alternate" hreflang="en" href="https://mahsakhani1373.github.io/pol-studio-rtl/article/">
+<link rel="alternate" hreflang="fa" href="https://mahsakhani1373.github.io/pol-studio-rtl/article/fa.html">
+<style>
+  body{margin:0;font:17px/1.75 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14181f;background:#fbfbfd}
+  main{max-width:760px;margin:0 auto;padding:32px 20px 72px}
+  h1{font-size:29px;line-height:1.3;margin:0 0 6px}
+  h2{font-size:21px;margin:38px 0 8px}
+  p,li{margin:8px 0}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+  pre{background:#f1f3f7;border:1px solid #dfe3ea;border-radius:8px;padding:12px;overflow:auto;direction:ltr;text-align:left}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+  th,td{border:1px solid #dfe3ea;padding:7px 9px;text-align:left;vertical-align:top}
+  .lede{font-size:18px;color:#3c4450}
+  .note{background:#fff7e6;border:1px solid #ecd9a8;border-radius:8px;padding:10px 14px}
+  .lim{background:#eef4ff;border:1px solid #c9d8f5;border-radius:8px;padding:10px 14px}
+  a{color:#0b57d0}
+  footer{margin-top:44px;border-top:1px solid #e3e6ec;padding-top:14px;font-size:14px;color:#5a6270}
+</style>
+</head>
+<body>
+<main>
+<h1>Why AI chat interfaces break in Persian — and how to prove it in pixels</h1>
+<p class="lede">A field guide to one narrow, repeatedly reported defect class: right-to-left and
+bidirectional text rendering in chat and AI interfaces. Everything below is measured, and every
+number can be reproduced with the commands at the end.</p>
+<p><a href="../">Pol Studio — measurement kit</a> · <a href="fa.html">نسخهٔ فارسی</a></p>
+
+<h2>1. The defect class, in one paragraph</h2>
+<p>A chat interface renders each paragraph with a <em>base direction</em>. If that base is fixed to
+left-to-right, a Persian paragraph keeps its internal shaping but its <strong>segment order and
+alignment</strong> go wrong the moment the paragraph mixes Persian with Latin words, numbers,
+paths or code. Punctuation migrates to the wrong side; “<span lang="fa" dir="rtl">API را پیکربندی کنم</span>” can present its
+segments reversed; a numbered list item can start at the left edge. Fully Persian sentences may
+still look fine — which is exactly why the defect ships.</p>
+
+<h2>2. Why vendors do not see it</h2>
+<p>On a deliberately broken interface (base <code>direction: ltr</code>, <code>text-align: left</code>),
+a pure Persian sentence renders correctly: in a headless Chromium measurement its first token sat at
+x=168 and its last at x=13, i.e. right-to-left, because Unicode bidi still orders a pure RTL run.
+The same interface renders “<span lang="fa" dir="rtl">من می‌دانم چگونه کلیدهای API را پیکربندی کنم</span>” with first token at
+x=169 and last at x=225 — <strong>reversed reading order</strong> — and “۱. قیمتِ خانه…” at 13 vs 32.
+So a vendor who tests with one simple Persian sentence sees nothing wrong. The defect lives only in
+<em>mixed</em> and <em>numbered</em> content. Any test suite without those two classes is blind.</p>
+
+<h2>3. The four test classes that catch it</h2>
+<table>
+<tr><th>Class</th><th>Example</th><th>What breaks when base direction is wrong</th></tr>
+<tr><td>Pure Persian</td><td><span lang="fa" dir="rtl">سلام، حال شما چطور است؟</span></td><td>Usually nothing — the control, not the test</td></tr>
+<tr><td>Mixed with Latin</td><td><span lang="fa" dir="rtl">من می‌دانم چگونه کلیدهای API را پیکربندی کنم</span></td><td>Segment order reverses; Latin run drags neighbours</td></tr>
+<tr><td>Numbered / priced</td><td><span lang="fa" dir="rtl">۱. قیمتِ خانه ۱٬۲۹۰٬۰۰۰ تومان است</span></td><td>Digits and separators land on the wrong side</td></tr>
+<tr><td>Code island</td><td>Persian sentence containing <code>pip install x</code></td><td>Code must stay LTR and isolated inside an RTL paragraph</td></tr>
+</table>
+
+<h2>4. Why the computed <code>direction</code> property lies</h2>
+<p>In both the correct and the broken interface above, <code>getComputedStyle(el).direction</code>
+returned <code>ltr</code>. The fix that works — <code>unicode-bidi: plaintext</code> with
+<code>text-align: start</code> — resolves direction <em>per paragraph</em> and does not change the
+element’s computed value. Therefore an audit that greps <code>dir=</code> or reads
+<code>direction</code> will call a correct interface broken and a broken interface correct.
+The only reliable check is geometry: wrap the first and last token of each paragraph in spans and
+compare <code>getBoundingClientRect().x</code>. In a correct RTL paragraph the first token must sit
+to the <strong>right</strong> of the last one.</p>
+<pre>const f = first.getBoundingClientRect().x;
+const l = last.getBoundingClientRect().x;
+reading_order_is_rtl = f &gt; l;</pre>
+
+<h2>5. A test that cannot fail proves nothing</h2>
+<p>Every rendered test in this kit runs twice: once against a corrected stylesheet (expected
+defects: 0) and once against a deliberately broken one (expected defects: 2, and both are the mixed
+and the numbered paragraph). Measured on 2026-12-14: corrected interface 0 defects; broken interface
+2 defects; exit code 0 only when both expectations hold. If the negative control ever reports zero
+defects, the test suite itself is discarded.</p>
+
+<h2>6. First-strong detection, and the neutral characters</h2>
+<p><code>dir="auto"</code> and any hand-rolled detector implement UAX #9 rules P2/P3: scan for the
+first character of class L, R or AL; everything else is skipped. The skip list is the part implementations
+get wrong — digits (EN), Arabic-Indic digits (AN), commas and currency marks (CS, ET), brackets and
+punctuation (ON), spaces (WS) must all be passed over. “1. سلام” is RTL; “$5,947 قسطِ ماهانه” is RTL;
+a leading LRM (U+200E) is itself strong L and forces LTR; “۱۲۳ ۴۵۶” has no strong character at all
+and is neutral.</p>
+
+<h2>7. Three normalization traps in Persian input</h2>
+<ul>
+<li><strong>Digits are not letters.</strong> Persian ۰-۹ (U+06F0–06F9) and Arabic ٠-٩ (U+0660–0669)
+sit inside the Arabic script block. A “has RTL text” check that forgets to exclude them flags a page
+showing only “۱۲۳ ۴۵۶”.</li>
+<li><strong>Shared letters are not Arabic-only.</strong> ث ح ص ط ع ظ غ exist in Persian too. Arabic-only
+markers are ة ؤ ئ ي ك ى ٱ. Conversely Persian is marked by پ چ ژ گ and ی ک.</li>
+<li><strong>Silent search failures.</strong> Arabic ي/ك vs Persian ی/ک, lost half-spaces (ZWNJ), and
+mixed digit systems make search, caching and analytics fail without any visible error.</li>
+</ul>
+
+<h2>8. Streaming makes it worse</h2>
+<p>Token-by-token output changes a paragraph’s prefix continuously. A paragraph whose first strong
+character arrives late renders LTR, then jumps when the Persian token lands. Per-paragraph
+<code>unicode-bidi: plaintext</code> removes the jump; a single base direction on the container does
+not. The kit measures this by comparing each prefix’s resolved direction against the final one and
+reporting the first divergence position.</p>
+
+<h2>9. Public evidence that the class is real (first-party, dated)</h2>
+<table>
+<tr><th>Project</th><th>Item</th><th>Measured state</th></tr>
+<tr><td>NousResearch/hermes-agent</td><td>issue #41454; PR #41462</td><td>issue open since 2026-06-07 on a 271k-star repo; PR open, not merged (+85/−3); reviewer: the detector “does not actually skip neutral characters”, and it “needs rendered transcript tests”</td></tr>
+<tr><td>deepseek-ai/DeepSeek-LLM</td><td>issue #82</td><td>“Critical RTL/Persian Support Issue — 80M+ Users Affected”, open since 2025-12-23, zero comments</td></tr>
+<tr><td>zai-org/feedback</td><td>issue #1247</td><td>closed as not planned; community shipped a CDP-injection plugin instead</td></tr>
+<tr><td>makecindy/cindy</td><td>issue #10114 → PR #10188</td><td>a report with a file/line table and a ready CSS patch was <strong>merged the same day</strong></td></tr>
+</table>
+<p>The last row is the lesson: report quality, not volume, decides whether a bidi defect gets fixed.
+A report that names files and lines, ships the patch, and includes a rendered test with a negative
+control is the difference between “closed as not planned” and “merged today”.</p>
+
+<h2>10. Reproduce everything</h2>
+<pre>node tools/rtl_audit.js fixture/demo-page.html   # defective fixture must yield findings
+python3 tools/bidi_harness.py --selftest          # 16/16 direction, 5/5 normalization
+python3 tools/rendered_bidi_test.py               # corrected 0 defects, broken 2 defects
+python3 tools/rendered_bidi_test.py --langtest    # 8/8 language detection</pre>
+<p>The rendered test needs a browser once per machine
+(<code>pip3 install playwright &amp;&amp; python3 -m playwright install chromium</code>). If the browser
+is missing it exits 3 and says so; it never reports a silent pass.</p>
+
+<div class="lim"><strong>Stated limits.</strong> The rendered suite measures its own fixture by default;
+pointing it at a third-party product requires that product to be reachable and, for chat widgets, the
+composer to be open. Language detection reports “ar-or-fa”, never “fa”, when a text contains none of
+پ چ ژ گ ی ک. This page quotes code samples; a static audit cannot distinguish quoted sample code from
+page content, so findings about quoted snippets on this page are disclosed, not hidden. The engine’s page-wide language check also flags this page’s <em>intentional</em> Persian examples (now tagged <code>lang="fa"</code> for browsers and screen readers); we publish its output unedited rather than tuning the page to score zero.</div>
+
+<footer>Mahsa Khani — Pol Studio · <a href="mailto:mahsakhany02@gmail.com">mahsakhany02@gmail.com</a><br>
+Source and tests: <a href="https://github.com/mahsakhani1373/pol-studio-rtl">github.com/mahsakhani1373/pol-studio-rtl</a></footer>
+</main>
+</body>
+</html>
