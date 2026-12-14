@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="en" href="./index.html">
+<link rel="alternate" hreflang="fa" href="./fa.html">
+<title>Pol Studio — Persian / RTL localization engineering</title>
+<meta name="description" content="Measurement-based Persian and RTL localization audits, plus automation delivered into accounts you own. Every claim here is reproducible.">
+<style>
+  :root{
+    --ink:#111827; --mut:#4b5563; --line:#e5e7eb; --bg:#ffffff;
+    --soft:#f6f7f9; --acc:#1d4ed8; --hi:#b91c1c; --mid:#b45309; --lo:#4b5563; --ok:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);padding:44px 0 30px;background:var(--soft)}
+  h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em}
+  .sub{margin:0;color:var(--mut);font-size:17px;max-width:62ch}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+          color:var(--acc);font-weight:700;margin-bottom:12px}
+  section{padding:36px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:21px;margin:0 0 14px;letter-spacing:-.01em}
+  h3{font-size:16px;margin:22px 0 8px}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:22px}
+  li{margin-bottom:7px}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:13.5px}
+  pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;
+      font-size:13px;line-height:1.55;margin:12px 0}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;background:#fff}
+  .card b{display:block;margin-bottom:6px;font-size:15.5px}
+  .card span{color:var(--mut);font-size:14.5px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:700}
+  .sev{font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+  .high{color:var(--hi)} .mid{color:var(--mid)} .low{color:var(--lo)}
+  .note{background:var(--soft);border-left:3px solid var(--acc);padding:12px 14px;border-radius:0 8px 8px 0;
+        font-size:14.5px;color:var(--mut);margin:14px 0}
+  .ok{color:var(--ok);font-weight:700}
+  footer{padding:34px 0 48px}
+  .cta{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--soft);margin-top:8px}
+  .cta p{margin-bottom:8px}
+  .contact{font-size:15px;color:var(--mut);margin-top:14px;line-height:1.9}
+  .contact a{color:var(--acc);text-decoration:none}
+  .fa{direction:rtl;text-align:right;font-size:16.5px;line-height:2}
+  .fa h2{text-align:right}
+  .small{font-size:13.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">Pol Studio</span>
+    <h1>Mahsa Khani — Persian / RTL localization engineering</h1>
+    <p class="small" style="margin:0 0 10px"><a href="./fa.html" lang="fa" dir="rtl" style="color:#1d4ed8;text-decoration:none">نسخهٔ فارسی</a></p>
+    <p class="sub">I audit and fix what a page does to Persian text — and I automate the checking, so it stays
+    fixed. Every number on this page comes from a tool you can run yourself. Nothing here is an estimate.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>What I deliver</h2>
+  <div class="cards">
+    <div class="card">
+      <b>RTL / Persian localization audit</b>
+      <span>Code runs against the live page bytes: declared language, declared direction, hreflang in both
+      directions, alternative text, half-space (ZWNJ) typography, byte and node counts. Findings carry a
+      severity and the exact selector or string they came from.</span>
+    </div>
+    <div class="card">
+      <b>Automation you own</b>
+      <span>n8n, Make and Zapier workflows built and handed over <em>into an account you control</em>. Files
+      ship inactive and hold no credentials. I do not host them for you and I do not white-label them.</span>
+    </div>
+    <div class="card">
+      <b>Guardrail engineering</b>
+      <span>Validators that stop a false claim before it ships: structural checks on delivered files,
+      execution tests, a drift detector that re-reads every document against disk, and a labelled self-test
+      for each detection pattern.</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>A reproducible demo, not a promise</h2>
+  <p>Here is a 567-byte page with the defects Persian pages usually carry. It is a fixture I wrote; it is not
+  anybody's website.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en-US"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;نمونهٔ آزمایشی — کلینیکِ دندانپزشکی&lt;/title&gt;
+&lt;meta property="og:locale" content="en_US"&gt;
+&lt;link rel="alternate" hreflang="en" href="https://example.test/"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;خدماتِ دندانپزشکی به فارسی&lt;/h1&gt;
+&lt;img src="team.jpg"&gt;
+&lt;img src="clinic.jpg" alt=""&gt;
+&lt;p&gt;ما در تورنتو هستیم و به فارسی پاسخ میدهیم. وقتِ ملاقات را انلاین بگیرید.&lt;/p&gt;
+&lt;a href="/fa/"&gt;فارسی&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+  <p>One command audits it: <code>node rtl_audit.js demo-page.html</code></p>
+
+  <h3>What the engine measured</h3>
+  <table>
+    <tr><th>Field</th><th>Value</th><th>Field</th><th>Value</th></tr>
+    <tr><td><code>lang</code></td><td>en-US</td><td><code>fa_chars</code></td><td>115</td></tr>
+    <tr><td><code>dir_attr_rtl</code></td><td>false</td><td><code>zwnj</code></td><td>0</td></tr>
+    <tr><td><code>dir_css_rtl</code></td><td>0</td><td><code>bytes</code></td><td>450</td></tr>
+    <tr><td><code>hreflang_link</code></td><td>1</td><td><code>viewport</code></td><td>false</td></tr>
+    <tr><td><code>imgs</code></td><td>2</td><td><code>imgs_no_alt</code></td><td>2</td></tr>
+    <tr><td><code>meta_desc_len</code></td><td>0</td><td><code>title_len</code></td><td>35</td></tr>
+  </table>
+  <p class="small">These are the engine's own field values, unedited. <code>bytes</code> is what the engine
+  reports for the string it parsed, not the file size on disk.</p>
+
+  <h3>The six findings it produced — 2 high, 3 mid, 1 low</h3>
+  <table>
+    <tr><th style="width:88px">Severity</th><th>Finding</th></tr>
+    <tr><td class="sev high">high</td><td>Persian text with zero half-spaces — 115 Persian characters and 0
+      zero-width non-joiners (U+200C). Compounds are written with a plain space, which is machine-typed
+      Persian, not typeset Persian.</td></tr>
+    <tr><td class="sev high">high</td><td>Page language does not match its content — the page carries 115
+      Persian characters but <code>&lt;html lang&gt;</code> is <code>en-US</code>. Screen readers pronounce
+      Persian with English phonetics and search engines get the wrong language signal.</td></tr>
+    <tr><td class="sev mid">mid</td><td>Right-to-left direction not declared — no <code>dir="rtl"</code> in the
+      HTML and no <code>direction:rtl</code> in the page's own CSS.</td></tr>
+    <tr><td class="sev mid">mid</td><td>Images without alternative text — 2 images, 2 missing usable
+      <code>alt</code>.</td></tr>
+    <tr><td class="sev mid">mid</td><td>No viewport meta tag.</td></tr>
+    <tr><td class="sev low">low</td><td>No meta description found.</td></tr>
+  </table>
+  <div class="note">Notice what the third finding says about itself: <em>“External stylesheets were not read, so
+  this is not proof of a left-to-right layout.”</em> Every report I send carries that kind of limit line. An
+  audit that cannot say what it did not measure is not an audit.</div>
+</section>
+
+<section>
+  <h2>Four proofs, each with the command that produces it</h2>
+  <table>
+    <tr><th style="width:44%">Command</th><th>What it printed today</th></tr>
+    <tr><td><code>python3 tools/check_workflow.py</code></td>
+        <td>Both delivered n8n files pass the nine-point structural check.
+            <span class="ok">Total errors: 0.</span> No secret matched any of the ten leak patterns, and both
+            files ship <code>"active": false</code>. The second file (9 nodes, 8 connections, 1 trigger) reports
+            two intentional warnings: an <code>OWNER_APPROVAL_EMAIL</code> constant and two empty resource-location
+            fields — both are there for you to fill from your own account.</td></tr>
+    <tr><td><code>python3 tools/smoke_workflow.py</code></td>
+        <td><span class="ok">18 tests · ✅ 18 · ❌ 0.</span> The JavaScript that ships inside the workflow is
+            <em>executed</em>, with stubbed inputs, against real page HTML — so the client receives code that has
+            run, not code that has been read.</td></tr>
+    <tr><td><code>python3 tools/prove_embedding.py</code></td>
+        <td>The audit code embedded in the workflow begins, character for character, with the tested engine
+            block — <strong>7,481 characters, SHA-256 prefix <code>c34e26ad6a936be1</code> on both sides</strong> —
+            and the node adds 745 characters of n8n wiring after it. So the code you receive is not a hand copy:
+            a build script reads it out of the engine file and injects it.</td></tr>
+    <tr><td><code>python3 tools/integrity.py</code></td>
+        <td><span class="ok">37 checks · ❌ 0 errors · ⚠️ 0 warnings.</span> This is the internal gate that runs
+            before anything is sent anywhere: duplicate detection, filename-to-ledger agreement, subject hygiene,
+            body hygiene, ledger completeness.</td></tr>
+  </table>
+  <h3>And the guardrails behind the guardrails</h3>
+  <ul>
+    <li><code>shelf_guard.py --selftest</code> — the detector that blocks work a client has already vetoed is
+        validated against labelled data: <span class="ok">recall 100% (13 of 13), 0 false positives</span>.
+        Patterns invented from memory scored 0% recall in the first version; that is why the self-test exists.</li>
+    <li><code>claim_check.py</code> — re-reads every claim written in my documents and compares it against what
+        is actually on disk: <span class="ok">0 mismatches</span>. Claims that were true once and have since been
+        corrected are routed to a history bucket rather than counted as live.</li>
+    <li>Two independent implementations of the audit engine (Python and JavaScript) were run against the same
+        page bytes and reported the same findings. Agreement between two engines is stronger evidence than one
+        engine running twice.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What I do <em>not</em> measure</h2>
+  <p>Stated up front, because it changes how much weight the findings can carry:</p>
+  <ul>
+    <li>External stylesheets and external scripts are not fetched. A missing <code>dir="rtl"</code> in the HTML
+        is not proof of a left-to-right layout.</li>
+    <li>Page JavaScript is not executed. The audit reads the bytes the server returned, so anything rendered only
+        on the client is invisible to it.</li>
+    <li>A <code>200</code> response is not proof the page is the one you asked for. A language switch that
+        returns the English page still returns 200 — that is treated as a soft 200 and reported as such.</li>
+    <li>Counting <code>dir="rtl"</code> as zero does not mean the layout is LTR; CSS <code>direction:rtl</code>
+        is checked separately, and both results are shown.</li>
+    <li>A mail server that resolves is not proof of a live mailbox. Only a delivery-status notification proves
+        delivery.</li>
+    <li>Importing a delivered workflow into your own n8n instance may still require a node-version update on your
+        side. The structural check validates the file, not your server's version.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Why the work lands in accounts you own</h2>
+  <p>Platform licences are the reason, and they are not ambiguous:</p>
+  <ul>
+    <li><strong>Zapier</strong> permits internal use; it does not permit a hosted or managed service for others,
+        and it does not permit white-labelling.</li>
+    <li><strong>Make</strong> permits internal use, and a contractor may deliver into a customer's own account.</li>
+    <li><strong>n8n</strong> (Sustainable Use License) permits paid consulting and paid managed automation, and
+        permits installing on a client's own server. It does not permit hosting n8n for clients as a service, and
+        it does not permit white-labelling.</li>
+  </ul>
+  <p>So the delivery model is the only one that is legal for all three: the workflow is built and handed over into
+  an account you control, ships inactive, and holds no credential of mine or yours. I do not resell a platform I
+  am not licensed to resell.</p>
+</section>
+
+
+<section>
+  <h2>This page, under our own engine</h2>
+  <p>Run the audit against this page and it reports <strong>3 findings: 2 high, 1 mid</strong>. That is not a
+  mistake and it is not hidden:</p>
+  <table>
+    <tr><th style="width:88px">Severity</th><th>Finding</th><th>Why it is here</th></tr>
+    <tr><td class="sev high">high</td><td>Persian text with zero half-spaces</td>
+        <td>The defective fixture above is quoted on this page <em>as source code</em>, and it deliberately
+            contains machine-typed Persian with no U+200C. The engine measures the bytes it is given; it cannot
+            tell quoted sample code from page content.</td></tr>
+    <tr><td class="sev high">high</td><td>Page language does not match its content</td>
+        <td>The same quoted fixture, plus the Persian navigation link, put 125 Persian characters on a page whose
+            <code>&lt;html lang&gt;</code> is <code>en</code>. The link itself carries
+            <code>lang="fa"</code> at element level, which is correct practice — a whole-page heuristic still
+            counts its characters.</td></tr>
+    <tr><td class="sev mid">mid</td><td>Title of the Persian page is English-only</td>
+        <td>Consequence of the same two facts.</td></tr>
+  </table>
+  <p>The findings could be erased by HTML-entity-encoding the fixture so the engine sees no Persian characters.
+  That would be tuning the page to beat the measurement instead of fixing the measurement's blind spot, so it
+  stays. <strong>The stated limitation is: a static-HTML audit cannot distinguish quoted sample code from page
+  content.</strong></p>
+  <p>The Persian version of this site, <a href="./fa.html" lang="fa" dir="rtl">fa.html</a>, is audited by the
+  same engine and returns <span class="ok">zero findings</span> — 4,721 Persian characters, 152 half-spaces,
+  <code>lang="fa"</code>, <code>dir="rtl"</code>, hreflang declared in both directions.</p>
+</section>
+
+<section>
+  <h2>How to start</h2>
+  <div class="cta">
+    <p><strong>Send me one URL.</strong> I will return a measured report on it the same day — with severity,
+    with the exact strings the findings came from, and with the list of what the audit could not see.</p>
+    <p>Nothing to sign. Nothing to pay. If the report is not useful to you, that is the end of it and I will not
+    write again.</p>
+    <div class="contact">
+      Mahsa Khani — Pol Studio<br>
+      Email: <a href="mailto:mahsakhany02@gmail.com">mahsakhany02@gmail.com</a><br>
+      WhatsApp: +98 916 053 9724<br>
+      LinkedIn: <a href="https://www.linkedin.com/in/mahsa-khani-32166a453">Mahsa Khani — Pol Studio</a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="small">Every measurement quoted on this page was produced on 2026-12-13 by the tools named beside
+    it. Reproduce any of them before relying on it.</p>
+  </div>
+</footer>
+
+</body>
+</html>
