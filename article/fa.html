@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چرا چتِ هوش مصنوعی در فارسی می‌شکند؟ سنجشِ پیکلی</title>
+<meta name="description" content="کلاسِ عیبِ راست‌به‌چپ در رابط‌های چت: چرا فروشنده‌ها نمی‌بینندش، چهار کلاسِ آزمونی که می‌گیردش، و چرا هندسهٔ پیکسل از ویژگیِ direction راست‌گوی‌تر است.">
+<link rel="alternate" hreflang="fa" href="https://mahsakhani1373.github.io/pol-studio-rtl/article/fa.html">
+<link rel="alternate" hreflang="en" href="https://mahsakhani1373.github.io/pol-studio-rtl/article/">
+<style>
+  body{margin:0;font:17px/1.9 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14181f;background:#fbfbfd}
+  main{max-width:760px;margin:0 auto;padding:32px 20px 72px}
+  h1{font-size:27px;line-height:1.5;margin:0 0 6px}
+  h2{font-size:20px;margin:36px 0 8px}
+  p,li{margin:8px 0}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+  pre{background:#f1f3f7;border:1px solid #dfe3ea;border-radius:8px;padding:12px;overflow:auto;direction:ltr;text-align:left;unicode-bidi:isolate}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+  th,td{border:1px solid #dfe3ea;padding:7px 9px;text-align:start;vertical-align:top}
+  .lede{font-size:18px;color:#3c4450}
+  .lim{background:#eef4ff;border:1px solid #c9d8f5;border-radius:8px;padding:10px 14px}
+  a{color:#0b57d0}
+  footer{margin-top:44px;border-top:1px solid #e3e6ec;padding-top:14px;font-size:14px;color:#5a6270}
+</style>
+</head>
+<body>
+<main>
+<h1>چرا رابط‌های چتِ هوش مصنوعی در فارسی می‌شکنند — و چگونه در پیکسل ثابتش کنیم</h1>
+<p class="lede">راهنمای میدانیِ یک کلاسِ عیبِ باریک ولی تکرارشونده: رندرِ راست‌به‌چپ و دوجهتی در
+رابط‌های چت و هوش مصنوعی. هر چه می‌خوانید اندازه‌گیری شده است و هر عدد با فرمان‌هایِ پایانِ صفحه بازتولید می‌شود.</p>
+<p><a href="../fa.html">پل استودیو — جعبهٔ سنجش</a> · <a href="index.html">English version</a></p>
+
+<h2>۱) کلاسِ عیب در یک پاراگراف</h2>
+<p>هر پاراگراف در یک رابطِ چت با یک <em>جهتِ پایه</em> رندر می‌شود. اگر آن پایه رویِ چپ‌به‌راست قفل باشد،
+پاراگرافِ فارسی شکلِ حروفش را نگه می‌دارد ولی <strong>ترتیبِ بخش‌ها و ترازِ</strong> او به‌هم می‌ریزد، به‌ویژه
+وقتی متن با واژهٔ لاتین، عدد، مسیرِ فایل یا کد مخلوط شود. نقطه‌گذاری به سویِ اشتباه مهاجرت می‌کند و
+یک بندِ شماره‌دار از لبهٔ چپ آغاز می‌شود. جملهٔ کاملاً فارسی ممکن است سالم بماند — و دقیقاً به همین دلیل عیب منتشر می‌شود.</p>
+
+<h2>۲) چرا فروشنده‌ها نمی‌بینندش</h2>
+<p>رویِ یک رابطِ عمداً شکسته (پایهٔ <code>direction: ltr</code> و <code>text-align: left</code>) جملهٔ فارسیِ
+خالص درست رندر شد: در سنجشِ Chromium بی‌سر نخستین نشانه در x=168 و آخرین در x=13 نشست، یعنی راست‌به‌چپ.
+همان رابط جملهٔ مخلوط را با نخستین نشانه در 169 و آخرین در 225 نشان داد — <strong>ترتیبِ خواندنِ وارونه</strong> —
+و بندِ شماره‌دار را 13 در برابرِ 32. پس فروشنده‌ای که با یک جملهٔ سادهٔ فارسی آزمایش می‌کند هیچ‌چیز نمی‌بیند.
+عیب فقط در محتوایِ <em>مخلوط</em> و <em>شماره‌دار</em> زندگی می‌کند؛ هر مجموعه‌آزمون بدونِ این دو کلاس، کور است.</p>
+
+<h2>۳) چهار کلاسِ آزمونی که عیب را می‌گیرند</h2>
+<table>
+<tr><th>کلاس</th><th>نمونه</th><th>آنچه با جهتِ پایهٔ غلط می‌شکند</th></tr>
+<tr><td>فارسیِ خالص</td><td>سلام، حال شما چطور است؟</td><td>معمولاً هیچ‌چیز — این کنترل است، نه آزمون</td></tr>
+<tr><td>مخلوط با لاتین</td><td>من می‌دانم چگونه کلیدهای API را پیکربندی کنم</td><td>ترتیبِ بخش‌ها وارونه می‌شود</td></tr>
+<tr><td>شماره‌دار / قیمتی</td><td>۱. قیمتِ خانه ۱٬۲۹۰٬۰۰۰ تومان است</td><td>ارقام و جداکننده‌ها به سویِ غلط می‌روند</td></tr>
+<tr><td>جزیرهٔ کد</td><td>جملهٔ فارسی همراه با <code>pip install x</code></td><td>کد باید LTR و ایزوله بماند</td></tr>
+</table>
+
+<h2>۴) چرا ویژگیِ <code>direction</code> دروغ می‌گوید</h2>
+<p>در هر دو رابطِ سالم و شکستهٔ بالا، <code>getComputedStyle(el).direction</code> برابرِ <code>ltr</code> بود.
+راه‌حلِ درست — یعنی <code>unicode-bidi: plaintext</code> همراه با <code>text-align: start</code> — جهت را
+<em>برایِ هر پاراگراف</em> حل می‌کند و مقدارِ محاسبه‌شدهٔ عنصر را عوض نمی‌کند. پس ممیزی‌ای که <code>dir=</code> را
+جست‌وجو کند یا <code>direction</code> را بخواند، رابطِ سالم را شکسته و رابطِ شکسته را سالم می‌خواند.
+تنها سنجشِ معتبر هندسه است: نخستین و آخرین نشانهٔ هر پاراگراف را در span بپیچید و
+<code>getBoundingClientRect().x</code> را مقایسه کنید؛ در پاراگرافِ راست‌به‌چپِ درست، نخستین نشانه باید
+<strong>راست‌تر</strong> بنشیند.</p>
+<pre dir="ltr">const f = first.getBoundingClientRect().x;
+const l = last.getBoundingClientRect().x;
+reading_order_is_rtl = f &gt; l;</pre>
+
+<h2>۵) آزمونی که نتواند شکست بخورد، چیزی ثابت نمی‌کند</h2>
+<p>هر آزمونِ رندرشدهٔ این جعبه دو بار اجرا می‌شود: یک بار با سبک‌نامهٔ اصلاح‌شده (انتظار: ۰ عیب) و یک بار با
+سبک‌نامهٔ عمداً شکسته (انتظار: ۲ عیب، و هر دو همان پاراگرافِ مخلوط و شماره‌دار). سنجشِ ۲۰۲۶-۱۲-۱۴:
+رابطِ سالم ۰ عیب، رابطِ شکسته ۲ عیب، و کدِ خروج ۰ تنها وقتی که هر دو انتظار برقرار باشند.
+اگر کنترلِ منفی روزی صفر عیب گزارش کند، خودِ مجموعه‌آزمون دور ریخته می‌شود.</p>
+
+<h2>۶) تشخیصِ first-strong و نویسه‌هایِ خنثی</h2>
+<p>هم <code>dir="auto"</code> و هم هر آشکارسازِ دستی، قاعده‌های P2/P3 از UAX #9 را پیاده می‌کنند: نخستین نویسهٔ
+کلاسِ L یا R یا AL را بیاب و هر چیزِ دیگر را رد کن. فهرستِ ردشدنی‌ها همان‌جایی است که پیاده‌سازی‌ها خطا می‌کنند:
+ارقام (EN)، ارقامِ عربی (AN)، ویرگول و نشانِ پول (CS و ET)، کروشه و نقطه‌گذاری (ON) و فاصله (WS) باید همه رد شوند.
+«1. سلام» راست‌به‌چپ است؛ «$5,947 قسطِ ماهانه» راست‌به‌چپ است؛ LRM در آغاز خود کلاسِ L است و جهت را چپ می‌کند؛
+و «۱۲۳ ۴۵۶» هیچ نویسهٔ قوی ندارد و خنثی است.</p>
+
+<h2>۷) سه تلهٔ نرمال‌سازی در ورودیِ فارسی</h2>
+<ul>
+<li><strong>ارقام حرف نیستند.</strong> ۰-۹ فارسی (U+06F0 تا U+06F9) و ٠-٩ عربی (U+0660 تا U+0669) داخلِ بلوکِ
+خطِ عربی‌اند؛ سنجهٔ «متنِ راست‌به‌چپ دارد» که این‌ها را مستثنا نکند، صفحه‌ای با فقط «۱۲۳ ۴۵۶» را پرچم می‌کند.</li>
+<li><strong>حروفِ مشترک، عربیِ اختصاصی نیستند.</strong> ث ح ص ط ع ظ غ در فارسی هم هستند؛ نشانگرِ عربیِ اختصاصی
+تنها این‌هاست: ة ؤ ئ ي ك ى ٱ. و نشانگرِ فارسی پ چ ژ گ و ی ک است.</li>
+<li><strong>شکستِ بی‌صدا در جست‌وجو.</strong> تفاوتِ ي/ك عربی با ی/ک فارسی، نیم‌فاصلهٔ گمشده (ZWNJ) و اختلاطِ
+سامانه‌های رقم، جست‌وجو و انبارش و تحلیل را بدونِ هیچ خطایِ مرئی خراب می‌کند.</li>
+</ul>
+
+<h2>۸) streaming کار را بدتر می‌کند</h2>
+<p>خروجیِ توکن‌به‌توکن پیشوندِ پاراگراف را پیوسته عوض می‌کند؛ پاراگرافی که نخستین نویسهٔ قوی‌اش دیر می‌رسد اول
+چپ‌به‌راست رندر می‌شود و با نشستنِ توکنِ فارسی می‌پرد. <code>unicode-bidi: plaintext</code> رویِ هر پاراگراف پرش را
+حذف می‌کند، ولی یک جهتِ پایه رویِ ظرف نه. این جعبه پرش را با مقایسهٔ جهتِ حل‌شدهٔ هر پیشوند با جهتِ نهایی می‌سنجد
+و نخستین جایِ واگرایی را گزارش می‌کند.</p>
+
+<h2>۹) شاهدِ عمومی که کلاس واقعی است (دستِ اول، تاریخ‌دار)</h2>
+<table>
+<tr><th>پروژه</th><th>مورد</th><th>وضعیتِ اندازه‌گیری‌شده</th></tr>
+<tr><td>NousResearch/hermes-agent</td><td>issue #41454 و PR #41462</td><td>issue باز از ۲۰۲۶-۰۶ روی مخزنی با ۲۷۱ هزار ستاره؛ PR باز و merge نشده (+۸۵/−۳)؛ بازبین: آشکارساز «خنثی‌ها را رد نمی‌کند» و «rendered transcript tests می‌خواهد»</td></tr>
+<tr><td>deepseek-ai/DeepSeek-LLM</td><td>issue #82</td><td>«Critical RTL/Persian Support Issue — 80M+ Users Affected»، باز از ۲۰۲۵-۱۲-۲۳ با صفر کامنت</td></tr>
+<tr><td>zai-org/feedback</td><td>issue #1247</td><td>بسته به‌عنوانِ not planned؛ جامعه به‌جایش پلاگینِ تزریق با CDP ساخت</td></tr>
+<tr><td>makecindy/cindy</td><td>issue #10114 و PR #10188</td><td>گزارشی با جدولِ فایل/خط و وصلهٔ آمادهٔ CSS، <strong>همان روز merge شد</strong></td></tr>
+</table>
+<p>ردیفِ آخر درسِ کار است: کیفیتِ گزارش تعیین می‌کند عیبِ دوجهتی وصله می‌شود یا نه. گزارشی که فایل و خط را نام
+ببرد، وصله را همراه بیاورد و آزمونِ رندرشده با کنترلِ منفی داشته باشد، تفاوتِ میانِ «بسته به‌عنوانِ نه» و
+«merge در همان روز» است.</p>
+
+<h2>۱۰) بازتولیدِ همه‌چیز</h2>
+<pre dir="ltr">node tools/rtl_audit.js fixture/demo-page.html   # fixture معیوب باید یافته بدهد
+python3 tools/bidi_harness.py --selftest          # 16/16 جهت، 5/5 نرمال‌سازی
+python3 tools/rendered_bidi_test.py               # سالم 0 عیب، شکسته 2 عیب
+python3 tools/rendered_bidi_test.py --langtest    # 8/8 تشخیصِ زبان</pre>
+<p>آزمونِ رندرشده رویِ هر ماشین یک بار مرورگر می‌خواهد
+(<code dir="ltr">pip3 install playwright &amp;&amp; python3 -m playwright install chromium</code>).
+اگر مرورگر نباشد ابزار کدِ ۳ می‌دهد و می‌گوید؛ هرگز بی‌صدا «قبول» گزارش نمی‌کند.</p>
+
+<div class="lim"><strong>مرزهایِ گفته‌شده.</strong> مجموعهٔ رندرشده به‌پیش‌فرض fixture خودش را می‌سنجد؛ نشانه‌رفتن به
+محصولِ شخصِ ثالث نیاز دارد که آن محصول در دسترس باشد و در ویجت‌های چت، کادرِ نوشتن باز باشد. تشخیصِ زبان وقتی متنی
+هیچ‌یک از پ چ ژ گ ی ک را ندارد «ar-or-fa» گزارش می‌کند و هرگز «fa» نمی‌گوید. این صفحه نمونه‌کد نقل می‌کند و
+ممیزیِ ایستا نمی‌تواند کدِ نقل‌شده را از محتوایِ صفحه جدا کند؛ پس یافته‌هایِ مربوط به نمونه‌هایِ نقل‌شده در این
+صفحه پنهان نشده، افشا شده‌اند.</div>
+
+<footer>مهسا خانی — پل استودیو · <a href="mailto:mahsakhany02@gmail.com">mahsakhany02@gmail.com</a><br>
+منبع و آزمون‌ها: <a href="https://github.com/mahsakhani1373/pol-studio-rtl">github.com/mahsakhani1373/pol-studio-rtl</a></footer>
+</main>
+</body>
+</html>
