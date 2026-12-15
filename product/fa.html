@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موتورِ ممیزیِ RTL/BiDi — مجوزِ تجاری</title>
+<meta name="description" content="موتورِ ممیزی با اثباتِ رندرشده برای عیب‌های راست‌به‌چپ در رابط‌های چت و محصولات وب. مجوز تجاری با پرداخت رمزی.">
+<link rel="alternate" hreflang="fa" href="https://mahsakhani1373.github.io/pol-studio-rtl/product/fa.html">
+<link rel="alternate" hreflang="en" href="https://mahsakhani1373.github.io/pol-studio-rtl/product/">
+<style>
+  :root{--ink:#101418;--mut:#5b6672;--line:#e3e8ee;--acc:#0b6bcb;--bg:#fbfcfe}
+  *{box-sizing:border-box}body{margin:0;font:16px/1.9 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg)}
+  main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:28px;line-height:1.4;margin:0 0 8px}h2{font-size:19px;margin:32px 0 10px}
+  p{margin:10px 0}.mut{color:var(--mut)}
+  code{background:#eef2f7;padding:2px 6px;border-radius:5px;font-size:14px;direction:ltr;unicode-bidi:embed}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .price{font-size:24px;font-weight:700}
+  ul,ol{margin:8px 0;padding-right:22px;padding-left:0}li{margin:6px 0}
+  a{color:var(--acc)}
+  .addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all;background:#f2f6fb;border:1px dashed #b9cfe8;border-radius:8px;padding:10px 12px;display:block;direction:ltr;text-align:left}
+  table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:7px 9px;text-align:right}
+  .top{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}
+  .ltr{direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../fa.html">خانه</a> · <a href="../article/fa.html">مقالهٔ میدانی</a> · <a href="./">English</a></div>
+<h1>موتورِ ممیزیِ RTL/BiDi — مجوزِ تجاری</h1>
+<p class="mut">آزمونِ نقص‌هایِ راست‌به‌چپ با <strong>اثباتِ رندرشده</strong> در رابط‌های چت و محصولات وب؛
+همان موتوری که پشتِ <a href="../article/fa.html">مقالهٔ عمومیِ ما</a> و شواهدِ بازتولیدپذیرِ آن است.</p>
+
+<h2>موتور چه چیزی را اثبات می‌کند (و چرا سنجهٔ CSS نمی‌تواند)</h2>
+<ul>
+  <li><strong>هندسهٔ پیکسل، نه سبکِ محاسبه‌شده.</strong> <code>direction</code> هم در رابطِ خراب و هم در رابطِ سالم <code>ltr</code> گزارش می‌شود؛ تنها جایِ پیکسلیِ نخستین و آخرین نشانه راست‌گوی است.</li>
+  <li><strong>کنترلِ منفی داخلی.</strong> هر اجرا یکfixture خراب، یکfixture سالم و یک کنترلِ فارسیِ خالص را مقایسه می‌کند؛ پس «قبول» معنی دارد.</li>
+  <li><strong>تحملِ streaming.</strong> آزمونِ transcript رندرشده با خط‌های ناتمام کار می‌کند، مثلِ چتِ زنده.</li>
+  <li><strong>فهرستِ first-strong و پرشِ خنثی‌ها</strong> برای ارقامِ عربی/فارسی، نیم‌فاصله و نویسه‌های مشترکی که آشکارسازهای ساده را می‌فریبند.</li>
+</ul>
+
+<h2>محتوایِ بستهٔ دارایِ مجوز</h2>
+<div class="card">
+<ul>
+  <li><code>rtl_audit.js</code> — ممیزیِ ایستای صفحه (Node، بدون مرورگر) با یافته‌های JSON و شدت‌ها.</li>
+  <li><code>bidi_harness.py</code> — ۱۶ آزمونِ واحد + ۵ آزمونِ یکپارچه، خودآزمون.</li>
+  <li><code>rendered_bidi_test.py</code> — آزمونِ رندرشده با Chromium بی‌سر: تایپ، عکس، سنجشِ ترتیبِ پیکسلی؛ در صورتِ نقص خروجیِ غیرصفر؛ به‌همراهِ جفتِ fixture کنترلِ منفی.</li>
+  <li><code>fixture/</code> — صفحهٔ خراب و سالمِ دمو و یافته‌های سنجیده‌شده‌شان برای baseline رگرسیون.</li>
+  <li><code>docs/</code> — متنِ مجوز، راهنمای آن‌بورینگ، و بستهٔ قالبِ سند (جدولِ فایل/سلکتور + چیدمانِ عکسِ رندرشده که گزارش‌ها را به merge می‌رساند).</li>
+  <li>۱۲ ماه به‌روزرسانیِ موتور، با ایمیل.</li>
+</ul>
+<p class="mut">آن‌بورینگ فقط با ایمیلِ async است؛ هیچ تماس و جلسه‌ای نیست.</p>
+</div>
+
+<h2>قیمت و پرداخت</h2>
+<div class="card">
+  <p class="price">۹۵۰ دلار، یک‌باره، برای هر شرکت</p>
+  <p>استفادهٔ داخلیِ دائمی. بدون رویالتی، بدون هزینهٔ هر کاربر، بدون واترمارک روی گزارش‌های شما.</p>
+  <ol>
+    <li>به <strong>mahsakhany02@gmail.com</strong> با موضوعِ <code>LICENSE</code> و نامِ شرکت‌تان ایمیل بزنید.</li>
+    <li>ظرفِ ۲۴ ساعت با لینکِ پرداختِ PayLink برای <strong>950 USDT (TRON/TRC20)</strong> پاسخ می‌گیرید؛
+        نشانیِ کیف فقط درونِ همان لینکِ فاکتورِ هر خریدار است — هرگز رویِ این سایت.</li>
+    <li>رویِ زنجیره پرداخت کنید و شناسهٔ تراکنش را بفرستید؛ هر کسی می‌تواند آن را در کاوشگرِ عمومی بسنجد.</li>
+    <li>ظرفِ ۲۴ ساعت پس از تأییدِ رویِ زنجیره: کلیدِ مجوز، آرشیوِ بسته، راهنمای آن‌بورینگ.</li>
+  </ol>
+  <p class="mut">پرداخت پیش از تحویل روی کاوشگرِ عمومیِ زنجیره راستی‌آزمایی می‌شود؛ شما هم می‌توانید موجودیِ
+  نشانی را همان‌جا ببینید. اگر تراکنشِ منطبق پیدا نشود، هیچ‌چیز تحویل نمی‌شود و هیچ‌طرف به دیگری بدهکار نیست.</p>
+</div>
+
+<h2>مرزهای صادقانه</h2>
+<ul>
+  <li>موتور کلاس‌های عیبِ سنجیده‌شدهٔ بالا را می‌گیرد؛ سوئیتِ عمومیِ دسترس‌پذیری نیست.</li>
+  <li>یافته‌هایِ ممیزیِ ایستا روی صفحه‌هایی که نمونهٔ فارسی را در زبانِ دیگر <em>نقل</em> می‌کنند افشا می‌شوند، نه پنهان — شرحش در مقاله.</li>
+  <li>پس از تحویلِ کلید و آرشیو بازگشتِ وجه نداریم؛ پیش از تحویل، تراکنشِ نامنطبق یعنی پایانِ فرایند.</li>
+  <li>فهرستِ مشتری منتشر نمی‌کنیم و ادعایِ مشتری داشتن نداریم.</li>
+</ul>
+
+<h2>پیش از خرید، روش را بسنجید</h2>
+<table>
+  <tr><th>اثر</th><th>نشانی</th></tr>
+  <tr><td>مقالهٔ میدانی (FA/EN) با شواهدِ تاریخ‌دار</td><td><a href="../article/fa.html">/article/fa.html</a></td></tr>
+  <tr><td>جفتِ fixture خراب/سالمِ زنده</td><td><a href="../fixture/demo-page.html">/fixture/demo-page.html</a></td></tr>
+  <tr><td>یافته‌های سنجه‌شدهٔ fixture</td><td><a href="../fixture/demo-findings.json">/fixture/demo-findings.json</a></td></tr>
+  <tr><td>کارنامهٔ اجرای موتور</td><td><a href="../PROOF.md">/PROOF.md</a></td></tr>
+</table>
+<p class="mut">مهسا خانی — Pol Studio</p>
+</main>
+</body>
+</html>
