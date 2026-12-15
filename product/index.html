@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTL/BiDi Audit Engine — commercial license</title>
+<meta name="description" content="A rendered-proof audit engine for right-to-left defects in chat UIs and web products. Commercial license, crypto checkout, no account needed.">
+<link rel="alternate" hreflang="en" href="https://mahsakhani1373.github.io/pol-studio-rtl/product/">
+<link rel="alternate" hreflang="fa" href="https://mahsakhani1373.github.io/pol-studio-rtl/product/fa.html">
+<style>
+  :root{--ink:#101418;--mut:#5b6672;--line:#e3e8ee;--acc:#0b6bcb;--bg:#fbfcfe}
+  *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 8px}h2{font-size:20px;margin:36px 0 10px}
+  p{margin:10px 0}.mut{color:var(--mut)}
+  code{background:#eef2f7;padding:2px 6px;border-radius:5px;font-size:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .price{font-size:26px;font-weight:700}
+  ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
+  a{color:var(--acc)}
+  .addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all;background:#f2f6fb;border:1px dashed #b9cfe8;border-radius:8px;padding:10px 12px;display:block}
+  table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  .top{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../">Home</a> · <a href="../article/">Field article</a> · <a href="fa.html" lang="fa" dir="rtl">فارسی</a></div>
+<h1>RTL/BiDi Audit Engine — commercial license</h1>
+<p class="mut">Rendered-proof testing for the right-to-left defect class in chat interfaces and web products.
+The same engine behind our <a href="../article/">public field article</a> and its reproducible evidence.</p>
+
+<h2>What the engine proves (and why CSS checks cannot)</h2>
+<ul>
+  <li><strong>Pixel geometry over computed style.</strong> <code>getComputedStyle().direction</code> reports <code>ltr</code> on UIs that look broken and on UIs that look fine; only the rendered position of the first versus last token tells the truth.</li>
+  <li><strong>Negative controls built in.</strong> Every run compares a broken fixture against a fixed one and against a pure-Persian control, so a pass means something.</li>
+  <li><strong>Streaming-safe.</strong> The rendered transcript test tolerates partial lines, the way live chat does.</li>
+  <li><strong>First-strong and neutral-skip lists</strong> for Arabic-Indic and Extended-Arabic digits, ZWNJ, and the shared characters that make naive script detectors lie.</li>
+</ul>
+
+<h2>What is in the licensed package</h2>
+<div class="card">
+<ul>
+  <li><code>rtl_audit.js</code> — static page audit (Node, no browser needed), JSON findings with severities.</li>
+  <li><code>bidi_harness.py</code> — 16 unit cases + 5 integration cases for the bidi logic, self-testing.</li>
+  <li><code>rendered_bidi_test.py</code> — headless-Chromium rendered test: type, screenshot, measure pixel order; exits non-zero on defects; includes the negative-control fixture pair.</li>
+  <li><code>fixture/</code> — the broken and fixed demo pages plus their measured findings, for regression baselines.</li>
+  <li><code>docs/</code> — license terms, onboarding guide, evidence-template pack (the file/selector table + rendered-screenshot layout that gets reports merged).</li>
+  <li>12 months of engine updates, delivered by email.</li>
+</ul>
+<p class="mut">Onboarding is asynchronous email only; there are no calls and no meetings.</p>
+</div>
+
+<h2>Price and checkout</h2>
+<div class="card">
+  <p class="price">950 USD, one-time, per company</p>
+  <p>Perpetual internal use. No royalties, no per-seat fees, no watermark on your reports.</p>
+  <ol>
+    <li>Email <strong>mahsakhany02@gmail.com</strong> with the subject <code>LICENSE</code> and your company name.</li>
+    <li>Within 24 hours we reply with a PayLink payment link for <strong>950 USDT (TRON/TRC20)</strong>.
+        The wallet address lives only inside that per-buyer invoice link — never on this website.</li>
+    <li>Pay on-chain and reply with the transaction id; anyone can verify it on a public chain explorer.</li>
+    <li>Within 24 hours of on-chain confirmation: license key, package archive, onboarding guide.</li>
+  </ol>
+  <p class="mut">If no matching on-chain transaction is found, nothing is delivered and nothing is owed by either side.</p>
+</div>
+
+<h2>Honest limits</h2>
+<ul>
+  <li>The engine detects the measured defect classes above; it is not a general accessibility suite.</li>
+  <li>Static audit findings on pages that <em>quote</em> Persian samples inside another language are disclosed, not hidden — see the article.</li>
+  <li>No refunds after the key and archive are delivered; before delivery, an unmatched transaction simply ends the process.</li>
+  <li>We do not publish a customer list and we do not claim one.</li>
+</ul>
+
+<h2>Verify the method before buying</h2>
+<p>Everything below is public and reproducible without a license:</p>
+<table>
+  <tr><th>Artifact</th><th>Where</th></tr>
+  <tr><td>Field article (EN/FA) with dated evidence</td><td><a href="../article/">/article/</a></td></tr>
+  <tr><td>Live broken/fixed fixture pair</td><td><a href="../fixture/demo-page.html">/fixture/demo-page.html</a></td></tr>
+  <tr><td>Measured findings of the fixture</td><td><a href="../fixture/demo-findings.json">/fixture/demo-findings.json</a></td></tr>
+  <tr><td>Proof log of the engine runs</td><td><a href="../PROOF.md">/PROOF.md</a></td></tr>
+</table>
+<p class="mut">Mahsa Khani — Pol Studio · <a href="../fa.html" lang="fa" dir="rtl">نسخهٔ فارسی سایت</a></p>
+<p class="mut">Disclosure: this page links to its Persian mirror, so our own engine flags it for carrying Persian anchors inside an <code>lang="en"</code> page. We tag those anchors for browsers and publish the engine’s output unedited rather than tuning the page to score zero.</p>
+</main>
+</body>
+</html>
