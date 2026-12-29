@@ -51,6 +51,14 @@ The same engine behind our <a href="../article/">public field article</a> and it
 <p class="mut">Onboarding is asynchronous email only; there are no calls and no meetings.</p>
 </div>
 
+<h2>Public track record</h2>
+<p>Independent and verifiable: a bidi defect we reported was accepted and <strong>shipped</strong> by
+<a href="https://github.com/assistant-ui/assistant-ui/issues/11970">assistant-ui</a> (a 13,000+ star
+open-source AI-chat library) &mdash; the issue was labeled <code>bug</code>, and the fix was <strong>merged as PR
+<a href="https://github.com/assistant-ui/assistant-ui/pull/11972">#11972</a></strong> within <strong>1 hour 36 minutes</strong> of the report &mdash; including a
+new test case (19 lines in <code>ComposerInput.test.tsx</code>) and a changeset entry, now in <code>main</code>. A second report is open at
+<a href="https://github.com/kokonut-labs/kokonutui/issues/243">kokonutui#243</a>. Every claim on this page
+can be checked against these public artifacts.</p>
 <h2>Price and checkout</h2>
 <div class="card">
   <p class="price">950 USD, one-time, per company</p>
@@ -74,6 +82,11 @@ The same engine behind our <a href="../article/">public field article</a> and it
 </ul>
 
 <h2>Verify the method before buying</h2>
+<p class="note">What a rendered audit can see that a CSS scan cannot &mdash; a case we found this week: in a
+<code>contenteditable</code> composer with an RTL base paragraph, an LTR paragraph stays right-aligned even
+when the parent is configured correctly, because <code>unicode-bidi</code> does not inherit; the fix has to be
+applied per paragraph block. Pixel evidence: 0 of 199,456 pixels change when the property is set on the parent,
+2,691 pixels move when it is set on each paragraph.</p>
 <p>Everything below is public and reproducible without a license:</p>
 <table>
   <tr><th>Artifact</th><th>Where</th></tr>
