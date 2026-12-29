@@ -52,6 +52,15 @@
 <p class="mut">آن‌بورینگ فقط با ایمیلِ async است؛ هیچ تماس و جلسه‌ای نیست.</p>
 </div>
 
+<h2>سابقهٔ عمومیِ قابلِ راستی‌آزمایی</h2>
+<p>مستقل و قابلِ راستی‌آزمایی: عیبی bidi که گزارش کردیم توسطِ
+<a href="https://github.com/assistant-ui/assistant-ui/issues/11970">assistant-ui</a> (کتابخانهٔ متن‌بازِ
+AI-chat با بیش از ۱۳٬۰۰۰ ستاره) <strong>پذیرفته و ship شد</strong> &mdash; issue برچسبِ <code>bug</code> خورد،
+ظرفِ <strong>۱ ساعت و ۳۶ دقیقه</strong> از گزارشِ ما به‌صورتِ <strong>PR
+<a href="https://github.com/assistant-ui/assistant-ui/pull/11972">#11972</a> merge شد</strong> &mdash; همراه با <strong>تستِ تازه</strong> (۱۹ خط در
+<code>ComposerInput.test.tsx</code>) و changeset، و اکنون در شاخهٔ <code>main</code>. گزارشِ دوم در
+<a href="https://github.com/kokonut-labs/kokonutui/issues/243">kokonutui#243</a> باز است. هر ادعایِ این صفحه
+با همین اسنادِ عمومی قابلِ بررسی است.</p>
 <h2>قیمت و پرداخت</h2>
 <div class="card">
   <p class="price">۹۵۰ دلار، یک‌باره، برای هر شرکت</p>
@@ -76,6 +85,11 @@
 </ul>
 
 <h2>پیش از خرید، روش را بسنجید</h2>
+<p>آنچه غربالِ CSS هرگز نمی‌بیند و رندر می‌بیند &mdash; نمونهٔ همین هفته: در composerِ
+<code>contenteditable</code> با پایهٔ راست‌به‌چپ، پاراگرافِ چپ‌به‌راست همان‌جا راست‌تراز می‌ماند،
+حتی اگر والد درست تنظیم شده باشد، چون <code>unicode-bidi</code> موراثی نیست؛ درمان باید
+سطح-پاراگراف باشد. شاهدِ پیکسلی: با تنظیم روی والد ۰ از ۱۹۹٬۴۵۶ پیکسل تغییر می‌کند،
+با تنظیم روی هر پاراگراف ۲٬۶۹۱ پیکسل جابه‌جا می‌شود.</p>
 <table>
   <tr><th>اثر</th><th>نشانی</th></tr>
   <tr><td>مقالهٔ میدانی (FA/EN) با شواهدِ تاریخ‌دار</td><td><a href="../article/fa.html">/article/fa.html</a></td></tr>
